@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>دفتر المعلم الذكي | بوابة إدارة الصفوف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Decorative subtle ambient mesh -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-blob blob-1"></div>
+      <div class="ambient-blob blob-2"></div>
+      <div class="ambient-blob blob-3"></div>
+    </div>
+
+    <!-- Desktop Sidebar -->
+    <aside id="sidebar" class="sidebar glass-panel" aria-label="القائمة الجانبية">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="3" y="3" width="22" height="22" rx="7" fill="url(#brandGrad)" />
+            <path d="M9 10h10M9 14h7M9 18h5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <circle cx="19" cy="17.5" r="2.5" fill="#fcd34d" />
+            <defs>
+              <linearGradient id="brandGrad" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0f766e" />
+                <stop offset="1" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>دفتر المعلم الذكي</h1>
+          <span>بوابة إدارة الصفوف</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="إغلاق القائمة"></button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="الأقسام الرئيسية">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-card" id="sidebar-sync-card" role="button" tabindex="0" title="إعدادات المزامنة والحساب">
+          <div class="sync-dot" id="sidebar-sync-dot"></div>
+          <div class="sync-card-info">
+            <strong id="sidebar-sync-label">محلي فقط</strong>
+            <span id="sidebar-sync-sub">حفظ تلقائي على الجهاز</span>
+          </div>
+          <span class="sync-chevron" id="sidebar-sync-icon"></span>
+        </div>
+        <div class="sidebar-meta">
+          <span id="sidebar-students-count">0 طالب</span>
+          <span class="meta-dot">•</span>
+          <span id="sidebar-classes-count">0 صف</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile sidebar backdrop -->
+    <div id="sidebar-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-column">
+      <!-- Top Bar -->
+      <header class="topbar glass-panel">
+        <div class="topbar-start">
+          <button id="menu-toggle-btn" class="icon-btn mobile-only" aria-label="فتح القائمة"></button>
+          <div class="page-heading">
+            <h2 id="page-title">الطلاب</h2>
+            <p id="page-subtitle">إدارة قوائم الطلاب والصور والملفات الفردية</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="quick-sync-pill" class="status-pill" type="button" title="حالة المزامنة">
+            <span class="status-dot"></span>
+            <span class="status-label">محلي فقط</span>
+          </button>
+          <button id="quick-catalog-btn" class="btn btn-soft hide-sm" type="button" title="إدارة المخالفات والملاحظات">
+            <span class="btn-icon" id="quick-catalog-icon"></span>
+            <span>إدارة المخالفات</span>
+          </button>
+          <button id="quick-add-student-btn" class="btn btn-primary" type="button">
+            <span class="btn-icon" id="quick-add-icon"></span>
+            <span class="hide-xs">طالب جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Demo Data Banner (dismissible or resettable) -->
+      <div id="demo-banner" class="demo-banner hidden" role="status">
+        <div class="demo-banner-text">
+          <span class="demo-badge">بيانات تجريبية</span>
+          <span>تم تحميل صف تجريبي لتجربة المزايا فوراً. يمكنك مسحه والبدء ببياناتك أو استيراد ملف Excel.</span>
+        </div>
+        <div class="demo-banner-actions">
+          <button id="demo-import-btn" class="btn btn-xs btn-soft" type="button">استيراد Excel</button>
+          <button id="demo-clear-btn" class="btn btn-xs btn-danger-soft" type="button">مسح التجريبية</button>
+        </div>
+      </div>
+
+      <!-- View Container -->
+      <main id="view-container" class="view-container" tabindex="-1">
+        <!-- Rendered dynamically -->
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-nav" class="mobile-nav glass-panel" aria-label="التنقل السفلي">
+      <!-- Populated by app.js -->
+    </nav>
+  </div>
+
+  <!-- Slide-over Student Profile Drawer -->
+  <div id="profile-drawer-root" class="drawer-root hidden" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="profile-drawer glass-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-student-name">
+      <div id="profile-drawer-content" class="drawer-inner"></div>
+    </aside>
+  </div>
+
+  <!-- Generic Modal Root -->
+  <div id="modal-root" class="modal-root hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Confirm Dialog Root (above generic modals) -->
+  <div id="confirm-root" class="modal-root confirm-layer hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-cancel-confirm></div>
+    <div id="confirm-dialog" class="modal-dialog modal-sm" role="alertdialog" aria-modal="true">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Scripts (ordered dependencies, classic defer for file:// & http:// compatibility) -->
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/seed.js"></script>
+  <script defer src="js/xlsx-engine.js"></script>
+  <script defer src="js/storage-local.js"></script>
+  <script defer src="js/storage-firebase.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/ui-components.js"></script>
+  <script defer src="js/views-core.js"></script>
+  <script defer src="js/views-extended.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

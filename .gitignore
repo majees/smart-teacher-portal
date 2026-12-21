@@ -1,0 +1,23 @@
+# Private student data & local backups (never commit!)
+*.xlsx
+*.xls
+*.csv
+*backup*.json
+نسخة-احتياطية-*.json
+دفتر-المعلم-*.xlsx
+دفتر-المعلم-*.csv
+
+# Secrets / local env files
+.env
+.env.*
+firebase-config.json
+serviceAccount*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
